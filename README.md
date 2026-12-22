@@ -4,7 +4,9 @@
 
 给当贝 D5X Pro 投影仪（安卓 9）写的 PDF 阅读器，适合看资料、报告、学习手册和扫描书，装好以后只用遥控器就能操作。
 
-当前版本 **1.0.1**。怎么安装、按哪个键，见 [使用说明.pdf](使用说明.pdf)。
+当前版本 **1.0.1**：[下载安装包](https://github.com/txk46/zhanjuan-pdf-reader/releases/latest)。怎么安装、按哪个键，见 [使用说明.pdf](使用说明.pdf)。
+
+个人作品，和当贝公司无关。只在这款投影仪和两台安卓模拟器（安卓 9、Android TV 14）上测过，别的设备不保证能用。
 
 ## 能做什么
 
@@ -46,14 +48,16 @@ echo "sdk.dir=$HOME/Library/Android/sdk" > local.properties
 | `app/` | 安卓部分：书架、阅读界面、传文件 |
 | `tools/` | 图标、横幅、内置指南和说明书的源文件 |
 
-## 用到的组件
+## 许可
+
+展卷用 MuPDF 打开 PDF，所以整个项目按 [AGPL-3.0](LICENSE) 开源：可以自由使用、修改和分发；把安装包或改过的版本给别人时，要按同一许可提供源码。用到的组件：
 
 | 组件 | 许可 |
 | --- | --- |
-| MuPDF 1.28.5（打开和绘制 PDF） | AGPL-3.0 |
+| MuPDF 1.28.5（打开和绘制 PDF，源码：[引擎](https://mupdf.com/downloads/archive/mupdf-1.28.5-source.tar.gz)、[安卓封装](https://github.com/ArtifexSoftware/mupdf-android-fitz)） | AGPL-3.0 |
 | 思源黑体 | SIL OFL 1.1 |
 | ZXing 3.5.4（二维码） | Apache-2.0 |
 
-自己用没有限制。把安装包发给别人时，要按 AGPL-3.0 同时提供全部源码，并附上许可证全文。许可说明在 `app/src/main/assets/licenses/`。
+组件的许可说明在 `app/src/main/assets/licenses/`。
 
 同一台投影仪上的另外两个应用：[灯下](https://github.com/txk46/dengxia-epub-reader)（EPUB）、[对白](https://github.com/txk46/duibai-video-player)（视频）。
