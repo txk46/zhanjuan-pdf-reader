@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>展卷 使用说明</title>
+<style>
+@font-face{font-family:hei;src:url("../app/src/main/assets/fonts/NotoSansSC.ttf");font-weight:100 900}
+@page{size:A4;margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{width:210mm;height:297mm;padding:12mm 16mm 8mm;font:400 9.2pt/1.52 hei;color:#1a1a1a;background:#fff;overflow:hidden}
+header{display:flex;align-items:center;gap:5mm;padding-bottom:4.2mm;border-bottom:.35mm solid #1a1a1a}
+header svg{width:16mm;height:16mm;border-radius:3.2mm;flex:none}
+h1{font-size:20pt;font-weight:700;line-height:1.2}
+header p{color:#666;font-size:9.2pt}
+h2{font-size:11.4pt;font-weight:700;margin:3.9mm 0 1.3mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}
+ol,ul{padding-left:4.4mm}
+li{margin:.55mm 0}
+li::marker{color:#888}
+table{width:100%;border-collapse:collapse}
+td{padding:1.05mm 0;border-bottom:.2mm solid #e2e2de;vertical-align:top}
+td:first-child{width:29mm;font-weight:600;white-space:nowrap}
+tr:first-child td{border-top:.2mm solid #e2e2de}
+b{font-weight:600}
+.note{color:#666;font-size:8.6pt;margin-top:1.2mm}
+</style>
+<header>
+<svg viewBox="22 22 64 64"><rect x="22" y="22" width="64" height="64" fill="#1A1A1A"/><g transform="translate(54 54) scale(0.9) translate(-54 -54)"><rect x="25.5" y="32" width="6" height="44" rx="2" fill="#FAFAF7"/><rect x="27" y="29.5" width="3" height="3" rx="0.8" fill="#FAFAF7"/><rect x="27" y="75.5" width="3" height="3" rx="0.8" fill="#FAFAF7"/><rect x="76.5" y="32" width="6" height="44" rx="2" fill="#FAFAF7"/><rect x="78" y="29.5" width="3" height="3" rx="0.8" fill="#FAFAF7"/><rect x="78" y="75.5" width="3" height="3" rx="0.8" fill="#FAFAF7"/><path d="M33.5 37 H74.5 V71 H33.5 Z" fill="#FAFAF7"/><path d="M33.5 37 h2.6 v34 h-2.6 z M71.9 37 h2.6 v34 h-2.6 z" fill="#D8D6CF"/><g fill="#1A1A1A"><rect x="64.6" y="42.5" width="2.2" height="10" rx="1.1"/><rect x="64.6" y="55" width="2.2" height="10.5" rx="1.1"/><rect x="58.6" y="42.5" width="2.2" height="17" rx="1.1"/><rect x="52.6" y="42.5" width="2.2" height="6.5" rx="1.1"/><rect x="52.6" y="51.5" width="2.2" height="14" rx="1.1"/><rect x="46.6" y="42.5" width="2.2" height="11" rx="1.1"/></g><rect x="39.4" y="59.8" width="4.8" height="4.8" rx="0.6" fill="#57554F"/></g></svg>
+<div><h1>展卷</h1><p>给当贝 D5X Pro 投影仪写的 PDF 阅读器，装好以后只用遥控器就能操作</p></div>
+</header>
+
+<div class="two">
+<section>
+<h2>安装和更新</h2>
+<ol>
+<li>把安装包拷到 U 盘或移动硬盘的最外层，插到投影仪上。</li>
+<li>用投影仪的文件管理打开它，选中安装包安装。提示「未知来源」时选允许。</li>
+</ol>
+<p class="note">更新时直接覆盖安装，文件和进度都会保留。不要先卸载，卸载会把文件和记录一起删掉。展卷和灯下是两个应用，可以同时装。</p>
+</section>
+<section>
+<h2>把文件放进来</h2>
+<ul>
+<li><b>传文件</b>：书架右上角选「传文件」，手机扫码，或在电脑浏览器里输入屏幕上的网址。要和投影仪连同一个无线网。</li>
+<li><b>U 盘</b>：书架上选「添加文件」，再选「从 U 盘导入」。</li>
+<li><b>文件管理</b>：在投影仪的文件管理里点 PDF，选「展卷」打开。</li>
+</ul>
+<p class="note">电脑上可以把文件或整个文件夹直接拖进网页。有密码的文件，第一次打开时输入一次就会记住。</p>
+</section>
+</div>
+
+<h2>看的时候的遥控器</h2>
+<table>
+<tr><td>右键、下键</td><td>下一屏，一页看完自动到下一页。按住右键按页快翻，松手停下</td></tr>
+<tr><td>左键、上键</td><td>上一屏。按住左键往回快翻</td></tr>
+<tr><td>确定键</td><td>打开菜单：目录、总览、跳页、书签、搜索、显示、配色、放大、自动翻页、更多</td></tr>
+<tr><td>长按确定键</td><td>放大看局部：方向键移动，确定键再放大，返回键退出</td></tr>
+<tr><td>菜单键</td><td>直接打开「显示」。没反应的话，按确定键再选「显示」</td></tr>
+<tr><td>返回键</td><td>关闭菜单，或回到书架。看到哪里会自动记住</td></tr>
+</table>
+
+<h2>四种显示方式</h2>
+<table>
+<tr><td>放大分屏</td><td>竖版文件默认。去掉白边后放大，一页分几屏看；只在行与行之间分开，不会把一行字切成两半</td></tr>
+<tr><td>半页并排</td><td>上半页在左、下半页在右，一屏看完一页，适合开本小的扫描书</td></tr>
+<tr><td>整页、双页</td><td>横版文件默认整页；双页适合画册和竖排书</td></tr>
+</table>
+<p class="note">在「显示」里换，每份文件各记各的。字的大小在第一次打开时选过，之后自动算该放大多少；A4 资料放到和屏幕一样宽就到头了，「显示」里会写明这份最大能放到多大。</p>
+
+<div class="two">
+<section>
+<h2>扫描书</h2>
+<p>自动裁掉白边和黑边、去灰底并加深文字、扶正歪的页；一张图里扫了左右两页的会拆开；竖排的书从右往左翻。每一项都能在「显示」里单独关掉。</p>
+</section>
+<section>
+<h2>备份</h2>
+<p>打开「传文件」，在网页最下面选「下载备份」。里面有进度、书签、统计和设置，不包含文件本身。换机器时先恢复备份，再把文件传上去，会自动接上。</p>
+</section>
+</div>
+
+<h2>常用功能在哪里</h2>
+<table>
+<tr><td>目录、总览、跳页</td><td>没有目录的扫描书，用「总览」看小图找页。跳走以后，菜单最左边会出现「回到原处」</td></tr>
+<tr><td>搜索</td><td>汉字按拼音首字母搜，英文按单词开头；也可以换成系统输入法。扫描书里没有文字，搜不到</td></tr>
+<tr><td>配色</td><td>六套配色、调暗、暖色，按时间自动切换日夜。深色配色下照片和彩图保持原色</td></tr>
+<tr><td>自动翻页</td><td>按这一屏内容多少停留。确定键暂停，上键加快、下键放慢，返回键结束</td></tr>
+<tr><td>更多</td><td>定时休息（到点黑屏）、阅读统计、文件信息、上下键和音量键的作用、打开应用直接续读</td></tr>
+</table>
+
+<h2>不支持的和出问题时</h2>
+<ul>
+<li>只看 PDF。没有大字重排、划线批注、扫描书文字识别，也不能编辑和填表。</li>
+<li>个别页面的图片太大或花纹太密，会写明原因并跳过这一页，其余照常看。</li>
+<li>出了问题，在传文件网页下载「诊断日志」，里面没有文件内容。</li>
+</ul>
+</html>

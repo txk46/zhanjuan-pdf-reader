@@ -1,0 +1,9 @@
+MuPDF 1.28.5  (https://mupdf.com)
+Copyright (C) Artifex Software, Inc.
+
+展卷用 MuPDF 打开和绘制 PDF。MuPDF 按 GNU Affero 通用公共许可证第 3 版（AGPL-3.0）发布。
+自己使用没有限制；把展卷的安装包发给别人时，要同时提供展卷的全部源码，并附上许可证全文。
+
+MuPDF is licensed under the GNU Affero General Public License, version 3.
+Full text: https://www.gnu.org/licenses/agpl-3.0.html
+MuPDF source code: https://mupdf.com/releases

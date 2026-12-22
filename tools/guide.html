@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>展卷使用指南</title>
+<style>
+@page { size: A4; margin: 20mm 19mm 22mm; @bottom-center { content: counter(page) " / " counter(pages); font: 9pt "STHeiti", "Heiti SC", sans-serif; color: #888; } }
+@page cover { margin: 0; @bottom-center { content: none; } }
+* { box-sizing: border-box; }
+html { font: 11pt/1.75 "STHeiti", "Heiti SC", sans-serif; color: #1a1a1a; }
+body { margin: 0; }
+.cover { page: cover; height: 297mm; padding: 92mm 24mm 0; break-after: page; position: relative; }
+.cover h1 { font: 700 46pt/1.1 "Songti SC", serif; margin: 0 0 10mm; letter-spacing: 4pt; }
+.cover p { font-size: 14pt; color: #555; margin: 0 0 4mm; }
+.cover .foot { position: absolute; left: 24mm; bottom: 26mm; font-size: 10pt; color: #888; }
+.cover .rule { width: 36mm; height: 1.2pt; background: #1a1a1a; margin: 0 0 9mm; }
+h2 { font: 700 19pt/1.3 "Songti SC", serif; margin: 0 0 5mm; padding-top: 1mm; break-after: avoid; }
+h3 { font-size: 12.5pt; margin: 7mm 0 2mm; break-after: avoid; }
+section { break-before: page; }
+section.cont { break-before: auto; margin-top: 10mm; }
+p { margin: 0 0 3mm; text-align: justify; }
+.lead { font-size: 12pt; color: #333; }
+table { width: 100%; border-collapse: collapse; margin: 3mm 0 5mm; }
+th, td { text-align: left; vertical-align: top; padding: 2.2mm 3mm 2.2mm 0; border-bottom: 0.6pt solid #ccc; }
+th { font-weight: 700; width: 34%; white-space: nowrap; }
+.note { color: #555; font-size: 10pt; }
+.box { border: 0.8pt solid #1a1a1a; border-radius: 3mm; padding: 4mm 5mm; margin: 5mm 0; }
+.box p:last-child { margin: 0; }
+.modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm 5mm; margin: 4mm 0 2mm; }
+.mode svg { width: 100%; height: auto; display: block; margin-bottom: 2mm; }
+.mode b { display: block; font-size: 11.5pt; }
+.mode span { font-size: 10pt; color: #444; }
+ul { margin: 0 0 3mm; padding-left: 5mm; }
+li { margin-bottom: 1.5mm; }
+.pic { margin: 5mm 0; }
+.pic svg { width: 100%; height: auto; display: block; }
+.pic p { font-size: 9.5pt; color: #666; text-align: center; margin-top: 2mm; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>展卷使用指南</h1>
+  <div class="rule"></div>
+  <p>给投影仪写的 PDF 阅读器</p>
+  <p>资料、报告、学习手册、扫描书，只用遥控器就能看</p>
+  <div class="foot">按右键往下读 · 按确定键打开菜单 · 按返回键回到书架</div>
+</div>
+
+<section>
+<h2>一、看的时候怎么按</h2>
+<p class="lead">PDF 的版面是固定的，整页缩进一屏时，字往往只有十几个像素高，坐远了看不清。展卷的做法是：先裁掉页面四周的白边，再放大到你选的字的大小，一页分成两三屏来看。</p>
+<p>分屏的位置只放在行与行之间的空隙里，不会把一行字切成上下两半。比一屏还高的图表，会整个缩到一屏里显示。一页看完，再按一下就到下一页的开头。</p>
+<p>每一屏的右下角有页码，页码后面的小圆点表示这一页分成了几屏、现在看到第几屏。</p>
+<table>
+<tr><th>右键 或 下键</th><td>下一屏，一页看完自动到下一页</td></tr>
+<tr><th>左键 或 上键</th><td>上一屏</td></tr>
+<tr><th>按住左键或右键</th><td>按页快翻，屏幕中间显示页码，松手就停</td></tr>
+<tr><th>确定键</th><td>打开菜单：目录、总览、跳页、书签、搜索、显示、配色、放大、自动翻页</td></tr>
+<tr><th>长按确定键</th><td>放大看局部：方向键移动，再按确定键放得更大，返回键退出</td></tr>
+<tr><th>菜单键</th><td>直接打开「显示」面板</td></tr>
+<tr><th>返回键</th><td>关闭菜单；在正文里按就回到书架，读到哪里自动记住</td></tr>
+<tr><th>播放键</th><td>开始自动翻页；翻的时候按它暂停或继续</td></tr>
+</table>
+<p class="note">上下键也可以改成翻整页或者跳到上一章、下一章：在菜单的「更多」里设置。从右往左读的竖排书，左右键会反过来。</p>
+
+<h3>读到哪里都会记住</h3>
+<p>按返回键回到书架，或者直接关掉投影仪，下次打开这份文件都会回到原来那一屏。从目录、搜索或者链接跳过去以后，菜单最前面会多一个「回到原处」，按一下就回到跳之前的位置。</p>
+</section>
+
+<section>
+<h2>二、四种显示方式</h2>
+<p>在「显示」面板里换。每份文件各记各的：这份调成了整页，不影响别的文件。</p>
+<div class="modes">
+  <div class="mode">
+    <svg viewBox="0 0 160 90"><rect x="1" y="1" width="158" height="88" rx="3" fill="none" stroke="#1a1a1a" stroke-width="1.2"/><g fill="#1a1a1a"><rect x="14" y="14" width="132" height="5"/><rect x="14" y="27" width="132" height="5"/><rect x="14" y="40" width="132" height="5"/><rect x="14" y="53" width="100" height="5"/><rect x="14" y="66" width="132" height="5"/></g></svg>
+    <b>放大分屏</b><span>竖版文件默认用它。字最大，一页分几屏看。</span>
+  </div>
+  <div class="mode">
+    <svg viewBox="0 0 160 90"><rect x="1" y="1" width="158" height="88" rx="3" fill="none" stroke="#1a1a1a" stroke-width="1.2"/><g fill="#1a1a1a"><rect x="12" y="12" width="62" height="3"/><rect x="12" y="20" width="62" height="3"/><rect x="12" y="28" width="62" height="3"/><rect x="12" y="36" width="45" height="3"/><rect x="12" y="44" width="62" height="3"/><rect x="12" y="52" width="62" height="3"/><rect x="12" y="60" width="62" height="3"/><rect x="12" y="68" width="62" height="3"/><rect x="86" y="12" width="62" height="3"/><rect x="86" y="20" width="62" height="3"/><rect x="86" y="28" width="62" height="3"/><rect x="86" y="36" width="62" height="3"/><rect x="86" y="44" width="50" height="3"/><rect x="86" y="52" width="62" height="3"/><rect x="86" y="60" width="62" height="3"/></g><line x1="80" y1="8" x2="80" y2="82" stroke="#bbb" stroke-dasharray="2 2"/></svg>
+    <b>半页并排</b><span>上半页在左、下半页在右，一屏看完一整页。适合开本小的书。</span>
+  </div>
+  <div class="mode">
+    <svg viewBox="0 0 160 90"><rect x="1" y="1" width="158" height="88" rx="3" fill="none" stroke="#1a1a1a" stroke-width="1.2"/><rect x="56" y="6" width="48" height="78" fill="none" stroke="#1a1a1a"/><g fill="#1a1a1a"><rect x="61" y="13" width="38" height="2"/><rect x="61" y="19" width="38" height="2"/><rect x="61" y="25" width="38" height="2"/><rect x="61" y="31" width="30" height="2"/><rect x="61" y="40" width="38" height="2"/><rect x="61" y="46" width="38" height="2"/><rect x="61" y="52" width="38" height="2"/><rect x="61" y="61" width="38" height="2"/><rect x="61" y="67" width="25" height="2"/></g></svg>
+    <b>整页</b><span>一屏一整页。横版的幻灯片、图纸默认用它。</span>
+  </div>
+  <div class="mode">
+    <svg viewBox="0 0 160 90"><rect x="1" y="1" width="158" height="88" rx="3" fill="none" stroke="#1a1a1a" stroke-width="1.2"/><rect x="30" y="6" width="49" height="78" fill="none" stroke="#1a1a1a"/><rect x="81" y="6" width="49" height="78" fill="none" stroke="#1a1a1a"/><g fill="#1a1a1a"><rect x="35" y="13" width="39" height="2"/><rect x="35" y="19" width="39" height="2"/><rect x="35" y="25" width="39" height="2"/><rect x="35" y="31" width="39" height="2"/><rect x="35" y="37" width="28" height="2"/><rect x="86" y="13" width="39" height="2"/><rect x="86" y="19" width="39" height="2"/><rect x="86" y="25" width="39" height="2"/><rect x="86" y="31" width="39" height="2"/><rect x="86" y="37" width="39" height="2"/></g></svg>
+    <b>双页</b><span>左右两页同时显示，像摊开的书。竖排书默认用它。</span>
+  </div>
+</div>
+
+<h3>字的大小</h3>
+<p>第一次打开展卷时选过一次。之后每份文件会自动算出该放大多少倍，让正文的字差不多就是这个高度。某一份文件的字特别小或者特别大，可以在「显示」面板里单独调；想让以后打开的文件都用新的大小，选「其他文件也用这个大小」。</p>
+
+<h3>两栏的资料</h3>
+<p>左右分成两栏排的手册，放大分屏时会先从上到下看完左栏，再看右栏。如果不想这样，在「显示」面板的「左右两栏」里选「当一栏看」。</p>
+
+<h3>其他设置</h3>
+<ul>
+<li><b>裁掉白边</b>：默认打开。页面四周留白很多的文件，裁掉以后字更大。</li>
+<li><b>翻页方向</b>：竖排的古书、日文漫画选「从右往左」。</li>
+<li><b>旋转页面</b>：扫描时放倒了的文件，可以整份转过来。</li>
+<li><b>页脚</b>：显示页码、百分比或者本章还剩几页，也可以关掉，还可以加一个时钟。</li>
+</ul>
+</section>
+
+<section>
+<h2>三、扫描书</h2>
+<p class="lead">用扫描仪或手机拍出来的书，页面其实是一张张图片。展卷会自动做下面几件事，每一项都能在「显示」面板里单独关掉。</p>
+<ul>
+<li><b>裁掉白边和黑边</b>：扫描时盖不严留下的黑框、书脊的阴影，都不算进页面。</li>
+<li><b>去灰底</b>：把发黄、发灰的纸变白，把字加深，投影出来更清楚。有「标准」和「加深」两档。</li>
+<li><b>扶正歪的页</b>：放歪了几度的页面，自动转正。</li>
+<li><b>拆开两页</b>：一张图里扫了左右两页的，自动分成两页来看。</li>
+<li><b>竖排书</b>：自动认出来，改成从右往左翻、两页并排显示。</li>
+</ul>
+<div class="box"><p><b>扫描书不能搜索。</b>页面是图片，里面没有文字，所以搜索、按字找章节都用不了。要找某一页，用菜单里的「总览」看着小图找，或者用「跳页」。</p></div>
+
+<div class="pic">
+<svg viewBox="0 0 520 170">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d7cc9"/><stop offset="1" stop-color="#a9d3f5"/></linearGradient></defs>
+  <rect x="0" y="0" width="520" height="170" fill="url(#sky)"/>
+  <circle cx="420" cy="48" r="22" fill="#ffd34d"/>
+  <path d="M0 170 L120 70 L210 150 L300 60 L420 170 Z" fill="#2f7d4b"/>
+  <path d="M230 170 L330 95 L460 170 Z" fill="#1f5c37"/>
+</svg>
+<p>深色配色下，照片和彩图保持原来的颜色，不会被反成底片的样子。</p>
+</div>
+</section>
+
+<section>
+<h2>四、菜单里的功能</h2>
+<p>看的时候按确定键，屏幕下方出现一排菜单，用左右键选，确定键打开。</p>
+<table>
+<tr><th>目录</th><td>文件自带的目录。左右键跳到上一个、下一个大标题。没有目录的文件会提示改用总览。</td></tr>
+<tr><th>总览</th><td>一屏看十几页的小图，方向键选页，确定键跳过去。</td></tr>
+<tr><th>跳页</th><td>左右键一页一页走，按住越走越快；上下键按章跳。上方显示目标页的小图。</td></tr>
+<tr><th>书签</th><td>在这一屏加书签或者取消；列表里按右键删除。</td></tr>
+<tr><th>搜索</th><td>输入拼音首字母，比如「jsj」能找到「计算机」；英文按单词开头找。也可以用系统输入法。</td></tr>
+<tr><th>显示</th><td>显示方式、字的大小、裁边、两栏、翻页方向、去灰底、旋转。</td></tr>
+<tr><th>配色</th><td>六套配色，可以调暗、调暖，还能按时间白天黑夜自动切换。</td></tr>
+<tr><th>放大</th><td>和长按确定键一样，把这一屏放大看细节。</td></tr>
+<tr><th>链接</th><td>这一屏里有可以点的链接时才出现。文件内的链接直接跳过去；网址会显示成二维码，用手机扫开。</td></tr>
+<tr><th>自动翻页</th><td>按这一屏内容多少停留，满屏默认停 45 秒。确定键暂停，上键加快、下键放慢（每次 5 秒），左右键照常翻，返回键结束。</td></tr>
+<tr><th>更多</th><td>定时休息、阅读统计、文件信息、上下键的用法、音量键翻页。</td></tr>
+</table>
+<h3>有密码的文件</h3>
+<p>打开时会弹出键盘，大小写字母、数字、符号都能按出来，也可以用系统输入法。密码对了会记住，下次直接打开。</p>
+</section>
+
+<section>
+<h2>五、把文件传进来</h2>
+<h3>用手机或电脑传</h3>
+<p>在书架上方选「传文件」，屏幕上会出现一个二维码和网址。手机和投影仪连着同一个无线网，扫码打开网页，选择 PDF 就能传，可以一次选很多份。电脑上可以把文件直接拖进网页。传的时候请停在这一页，离开这一页传文件服务就关掉了。</p>
+<h3>从 U 盘导入</h3>
+<p>把 U 盘或移动硬盘插到投影仪上，在设置里选「从 U 盘导入」，展卷会找出里面所有的 PDF，选好按确定导入。</p>
+<h3>在文件管理器里点开</h3>
+<p>用投影仪自带的文件管理器点 PDF 文件，选展卷打开，会自动收进书架。</p>
+
+<section class="cont">
+<h2>六、常见问题</h2>
+<h3>文件打不开</h3>
+<p>展卷会说明原因：不是 PDF、文件不完整、或者需要密码。EPUB 电子书请用灯下打开。</p>
+<h3>某一页一直显示不出来</h3>
+<p>极少数页面会让 PDF 引擎出错。展卷会记住这一页，下次打开时跳过它并提示，不会反复退出。</p>
+<h3>换投影仪或者重装</h3>
+<p>在传文件网页里下载备份，里面有阅读进度、书签、每份文件的显示设置和统计。到新机器上先恢复备份，再把文件传上去，会自动接上。备份里不含文件本身，也不含密码。</p>
+<h3>隐私</h3>
+<p>展卷不联网，没有广告，不收集任何数据。只有停在「传文件」页时，才会在家里的局域网里打开传文件网页。</p>
+</section>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>展卷 · 传文件</title>
+<style>
+:root{--bg:#fafaf8;--ink:#1a1a1a;--sub:#6f6f6f;--line:#dcdcd8;--panel:#fff;--acc:#1a1a1a;--on:#fff;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--ink:#e6e6e6;--sub:#9a9a9a;--line:#333;--panel:#1f1f1f;--acc:#e6e6e6;--on:#111;--bad:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:860px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:26px;margin:0}h2{font-size:18px;margin:44px 0 12px}
+header{display:flex;align-items:baseline;gap:12px;margin-bottom:22px}header span{color:var(--sub);font-size:14px}
+.drop{border:1.5px dashed var(--line);border-radius:18px;background:var(--panel);padding:40px 20px;text-align:center;transition:border-color .15s}
+.drop.over{border-color:var(--acc);border-style:solid}
+.drop p{margin:14px 0 0;color:var(--sub);font-size:14px}
+button,.btn{font:inherit;font-weight:500;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:9px 20px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-block}
+button.main{background:var(--acc);border-color:var(--acc);color:var(--on);padding:12px 32px;font-size:17px}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.grow{flex:1;min-width:0}.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s{color:var(--sub);font-size:13px}.bad{color:var(--bad)}
+.cover{width:42px;height:60px;border-radius:3px;background:var(--line);object-fit:cover;flex:none}
+.x{border:0;color:var(--sub);padding:8px 10px;font-size:14px;font-weight:400}
+progress{width:100%;height:4px;appearance:none;border:0;display:block;margin-top:6px;border-radius:2px;overflow:hidden;background:var(--line)}
+progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--acc)}progress::-moz-progress-bar{background:var(--acc)}
+input[type=search]{font:inherit;width:100%;border:1.5px solid var(--line);border-radius:99px;background:var(--panel);color:var(--ink);padding:9px 18px;margin-bottom:6px}
+.note{color:var(--sub);font-size:14px;margin:8px 0 14px}
+#off{display:none;background:var(--bad);color:#fff;border-radius:12px;padding:12px 16px;margin-bottom:18px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><h1>展卷</h1><span id="info">传文件到投影仪</span></header>
+<div id="off">连不上投影仪了。请确认投影仪还停在「传文件」页面，并且和这台设备连着同一个无线网。</div>
+<section class="drop" id="drop">
+  <button class="main" id="pick">选择 PDF</button>
+  <p>可以一次选多份。在电脑上也可以把文件或整个文件夹直接拖到这里。</p>
+  <input type="file" id="file" accept=".pdf,application/pdf" multiple hidden>
+</section>
+<ul id="jobs" aria-live="polite"></ul>
+
+<h2>书架 <span class="s" id="count"></span></h2>
+<input type="search" id="q" placeholder="找文件" aria-label="找文件" hidden>
+<ul id="books"></ul>
+
+<h2>备份</h2>
+<p class="note">备份包含进度、书签、每份文件的显示设置、阅读统计和设置，不包含文件本身和密码。换机器时先恢复备份，再把文件传上去，会自动接上。</p>
+<div class="row">
+  <a class="btn" href="/api/backup" download>下载备份</a>
+  <button id="pickback">恢复备份</button><input type="file" id="back" accept=".json,application/json" hidden>
+  <a class="btn" href="/api/log" download>诊断日志</a>
+</div>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), H={"X-Zhanjuan":"1"};
+const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
+const size=n=>n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
+
+/* ---------- 上传队列 ---------- */
+const queue=[];let busy=false;
+function add(name,get,url){
+  const li=el("li"),g=el("div","grow"),t=el("div","t",name.replace(/\.pdf$/i,"")),s=el("div","s","排队中"),p=el("progress");p.max=1;p.value=0;p.hidden=true;g.append(t,s,p);li.append(g);$("jobs").prepend(li);
+  queue.push({name,get,url,s,p,t});run();
+}
+async function run(){
+  if(busy)return;busy=true;
+  while(queue.length){
+    const j=queue.shift();
+    try{
+      j.s.textContent="正在准备…";const b=await j.get();j.p.hidden=false;
+      const r=await send(j.url+"?name="+encodeURIComponent(j.name),b,v=>{j.p.value=v;j.s.textContent=v>=1?"投影仪正在整理…":Math.floor(v*100)+"%"});
+      if(r.title)j.t.textContent=r.title;j.s.textContent=r.dup?"书架上已经有了":r.applied!=null?`已恢复 ${r.applied} 份`+(r.pending?`，另有 ${r.pending} 份等文件传上来后自动接上`:""):"完成";
+    }catch(e){j.s.textContent=e.message;j.s.className="s bad"}
+    j.p.hidden=true;load();
+  }
+  busy=false;
+}
+function send(url,body,prog){return new Promise((ok,no)=>{
+  const x=new XMLHttpRequest();x.open("POST",url);x.setRequestHeader("X-Zhanjuan","1");x.upload.onprogress=e=>e.lengthComputable&&prog(e.loaded/e.total);
+  x.onload=()=>{let r={};try{r=JSON.parse(x.responseText)}catch(_){ }x.status===200&&r.ok?ok(r):no(new Error(r.msg||"传输失败"))};
+  x.onerror=()=>{$("off").style.display="block";no(new Error("和投影仪的连接断了"))};x.send(body);
+})}
+
+/* ---------- 选文件、拖放 ---------- */
+const isPdf=n=>/\.pdf$/i.test(n), isEpub=n=>/\.epub$/i.test(n);
+function addFiles(list){let n=0,e=0;for(const f of list){if(isPdf(f.name)){add(f.name,async()=>f,"/api/upload");n++}else if(isEpub(f.name))e++}if(!n&&list.length)alert(e?"EPUB 电子书请用灯下打开，展卷只看 PDF":"没有找到 PDF 文件")}
+$("pick").onclick=()=>$("file").click();$("file").onchange=e=>{addFiles(e.target.files);e.target.value=""};
+async function walk(en,out){
+  if(en.isFile){out.push(await new Promise((a,b)=>en.file(a,b)));return}
+  const rd=en.createReader();for(;;){const l=await new Promise((a,b)=>rd.readEntries(a,b));if(!l.length)break;for(const x of l)await walk(x,out)}
+}
+let over=0;
+addEventListener("dragover",e=>{e.preventDefault()});
+addEventListener("dragenter",e=>{e.preventDefault();over++;$("drop").classList.add("over")});
+addEventListener("dragleave",()=>{if(--over<=0){over=0;$("drop").classList.remove("over")}});
+addEventListener("drop",async e=>{
+  e.preventDefault();over=0;$("drop").classList.remove("over");
+  const its=[...(e.dataTransfer.items||[])].map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);
+  if(!its.length){addFiles(e.dataTransfer.files);return}
+  const out=[];for(const i of its)await walk(i,out);addFiles(out);
+});
+
+/* ---------- 书架、备份 ---------- */
+async function api(u){const r=await fetch(u,{method:"POST",headers:H});const j=await r.json().catch(()=>({}));if(!j.ok)throw new Error(j.msg||"操作失败");return j}
+let books=[];
+function show(){
+  const q=$("q").value.trim().toLowerCase(),l=$("books");l.textContent="";
+  for(const b of books){
+    if(q&&!b.title.toLowerCase().includes(q))continue;
+    const li=el("li"),g=el("div","grow");if(b.cover){const i=el("img","cover");i.loading="lazy";i.alt="";i.src="/cover/"+b.id;li.append(i)}else li.append(el("div","cover"));
+    g.append(el("div","t",b.title),el("div","s",[b.pages?b.pages+" 页":"",size(b.size),b.state===2?"读完":b.progress>0?"读到 "+Math.round(b.progress*100)+"%":""].filter(Boolean).join(" · ")));
+    const x=el("button","x","删除");x.setAttribute("aria-label","删除 "+b.title);x.onclick=async()=>{if(confirm("删除《"+b.title+"》？\n文件、进度和书签都会删除，不能恢复。")){try{await api("/api/delete?id="+b.id)}catch(e){alert(e.message)}load()}};li.append(g,x);l.append(li);
+  }
+  if(!books.length)l.append(el("li","s","还没有文件"));
+}
+async function load(){
+  try{
+    const d=await(await fetch("/api/books",{cache:"no-store"})).json();$("off").style.display="none";books=d.books;$("count").textContent=books.length?books.length+" 份":"";$("q").hidden=books.length<8;$("info").textContent="投影仪剩余空间 "+(d.free/1073741824).toFixed(1)+" GB";show();
+  }catch(e){$("off").style.display="block"}
+}
+$("q").oninput=show;
+$("pickback").onclick=()=>$("back").click();$("back").onchange=e=>{const f=e.target.files[0];if(f)add(f.name,async()=>f,"/api/restore");e.target.value=""};
+load();
+</script>
+</body>
+</html>
